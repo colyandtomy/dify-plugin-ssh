@@ -1,0 +1,83 @@
+identity:
+  name: "ssh"
+  author: "colyandtomy"
+  label:
+    en_US: "SSH Assistant"
+    zh_Hans: "SSH助手"
+    pt_BR: "Assistant SSH"
+description:
+  human:
+    en_US: "Connect to a server via SSH and execute commands"
+    zh_Hans: "通过SSH连接服务器并执行命令"
+    pt_BR: "Conecte-se a um servidor via SSH e execute comandos"
+  llm: "Tool for executing remote commands via SSH connection"
+parameters:
+  - name: host
+    type: string
+    required: true
+    label:
+      en_US: Host
+      zh_Hans: 主机
+      pt_BR: Host
+    human_description:
+      en_US: "The hostname or IP address of the server"
+      zh_Hans: "服务器的主机名或IP地址"
+      pt_BR: "O nome do host ou endereço IP do servidor"
+    llm_description: "The hostname or IP address of the server to connect to"
+    form: llm
+  - name: port
+    type: number
+    required: false
+    default: 22
+    label:
+      en_US: Port
+      zh_Hans: 端口
+      pt_BR: Porta
+    human_description:
+      en_US: "The port number to connect to (default: 22)"
+      zh_Hans: "要连接的端口号（默认：22）"
+      pt_BR: "O número da porta para conectar (padrão: 22)"
+    llm_description: "The port number to connect to, defaults to 22"
+    form: llm
+  - name: username
+    type: string
+    required: true
+    label:
+      en_US: Username
+      zh_Hans: 用户名
+      pt_BR: Nome de usuário
+    human_description:
+      en_US: "The username for authentication"
+      zh_Hans: "用于身份验证的用户名"
+      pt_BR: "O nome de usuário para autenticação"
+    llm_description: "The username for SSH authentication"
+    form: llm
+  - name: password
+    type: string
+    required: true
+    label:
+      en_US: Password
+      zh_Hans: 密码
+      pt_BR: Senha
+    human_description:
+      en_US: "The password for authentication"
+      zh_Hans: "用于身份验证的密码"
+      pt_BR: "A senha para autenticação"
+    llm_description: "The password for SSH authentication"
+    form: llm
+  - name: command
+    type: string
+    required: true
+    label:
+      en_US: Command
+      zh_Hans: 命令
+      pt_BR: Comando
+    human_description:
+      en_US: "The command to execute on the remote server"
+      zh_Hans: "要在远程服务器上执行的命令"
+      pt_BR: "O comando a ser executado no servidor remoto"
+    llm_description: "The command to execute on the remote server"
+    form: llm
+extra:
+  python:
+    source: tools/dify-plugin-ssh.py
